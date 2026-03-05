@@ -60,8 +60,13 @@
   --color-usage-high: #ef4444;
 }
 
+@theme inline {
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+}
+
 body {
   background: var(--background);       /* page background */
   color: var(--foreground);            /* primary text color */
-  font-family: var(--font-sans);       /* semantic sans-serif font */
+  font-family: var(--font-mono);       /* semantic sans-serif font */
 }
