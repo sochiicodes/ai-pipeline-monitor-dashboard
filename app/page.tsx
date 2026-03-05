@@ -5,7 +5,7 @@ import AiJobFilter from "@/components/AiJobFilter";
 export default function Home() {
   return (
     <div className="flex items-center justify-center font-mono text-text-primary">
-      <main className="flex gap-8 w-full flex-col items-center justify-between py-32 px-16  sm:items-start">
+      <main className="flex gap-8 w-full flex-col items-center justify-between py-16 px-16  sm:items-start">
         <header className="flex flex-col gap-2">
           <h5 className="text-xs font-bold text-accent">SAAS PLATFORM</h5>
           <h5 className="text-3xl font-bold text-text-primary">AI Pipeline Monitor</h5>
@@ -15,8 +15,8 @@ export default function Home() {
           </div>
         </header>
         <AiJobFilter/>
-        <section>
-          <AiJobCard/>
+        <section className="flex flex-wrap gap-4">
+          <AiJobCard/><AiJobCard/><AiJobCard/><AiJobCard/><AiJobCard/><AiJobCard/>
         </section>
       </main>
     </div>
