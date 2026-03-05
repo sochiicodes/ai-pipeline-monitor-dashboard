@@ -1,4 +1,4 @@
-export default function AiJobCard() {
+export default function AIJobCard() {
   return (
     <section className="w-[29vw] bg-card border border-border py-6 px-8 rounded-xl flex flex-col items-start gap-4 hover:border-border-hover transition-all duration-2s">
       <header className="w-full space-y-1">

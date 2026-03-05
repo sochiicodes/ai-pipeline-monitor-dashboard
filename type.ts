@@ -1,0 +1,23 @@
+export enum JobStatus {
+    Queued = "QUEUED",
+    Running = "RUNNING",
+    Completed = "COMPLETED",
+    Failed = "FAILED",
+    Canclelled = "CANCELLED"
+}
+
+export enum ModelTier {
+    Free = "FREE",
+    Pro = "PRO",
+    Enterprise = "ENTERPRISE",
+    Custom = "CUSTOM",
+}
+
+export interface AIJob{
+    id: string
+    jobName: string
+    model: string
+    tokensUsed: number
+    status: JobStatus
+    tier: ModelTier
+}

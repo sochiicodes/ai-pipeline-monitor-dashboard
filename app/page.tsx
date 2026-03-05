@@ -1,5 +1,6 @@
-import AiJobCard from "@/components/AiJobCard";
-import AiJobFilter from "@/components/AiJobFilter";
+import AIJobCard from "@/components/AiJobCard";
+import AIJobFilter from "@/components/AiJobFilter";
+
 
 
 export default function Home() {
@@ -14,9 +15,9 @@ export default function Home() {
             <span> 7 Matching filter</span>
           </div>
         </header>
-        <AiJobFilter/>
+        <AIJobFilter/>
         <section className="flex flex-wrap gap-4">
-          <AiJobCard/><AiJobCard/><AiJobCard/><AiJobCard/><AiJobCard/><AiJobCard/>
+          <AIJobCard/><AIJobCard/><AIJobCard/><AIJobCard/><AIJobCard/><AIJobCard/>
         </section>
       </main>
     </div>

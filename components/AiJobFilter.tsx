@@ -4,7 +4,7 @@ interface FilterButtonProps {
 }
 
 
-export default function AiJobFilter() {
+export default function AIJobFilter() {
     
   return (
     <div className="flex gap-2">
