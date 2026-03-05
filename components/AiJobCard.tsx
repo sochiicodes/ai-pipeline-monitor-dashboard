@@ -1,7 +1,36 @@
 export default function AiJobCard() {
   return (
-    <div>
-      <h1>AI Job Card</h1>
-    </div>
+    <section className="w-[30vw] bg-card border border-border py-6 px-8 rounded-xl flex flex-col items-start gap-4 hover:border-border-hover transition-all duration-2s">
+      <header className="w-full space-y-1">
+        <JobCardStatus/>
+        <h5 className="text-text-secondary text-xs">claude-sonnet</h5> 
+      </header>
+      
+      <section className="w-full flex flex-col gap-2">
+        <section className="flex justify-between w-full">
+          <section className="text-text-secondary text-xs">Tokens used</section>
+          <p className="text-xs">3,200 / 4,000</p>
+        </section>
+        <section className="w-full h-[6px] bg-card rounded-4xl overflow-hidden gap-2">
+          <div className="w-[50%] h-full bg-accent round-4xl"></div>
+        </section>
+      </section>
+      <footer className="flex justify-between w-full">
+        <section className="text-text-secondary text-xs">⚡Pro</section>
+        <p className="text-text-faint text-xs">#1</p>
+      </footer>
+    </section>
+  );
+}
+
+export function JobCardStatus() {
+  return (
+    <section className="flex justify-between w-full">
+      <h1>Summarise Q3 Report </h1>
+      <button  className=" text-white text-xs bg-status-running px-3 py-1 rounded-4xl cursor-pointer flex items-center justify-center">
+        <h1><section> <span> • </span> Running</section></h1>
+      </button>
+    </section>
+    
   );
 }
