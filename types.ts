@@ -7,10 +7,10 @@ export enum JobStatus {
 }
 
 export enum ModelTier {
-    Free = "FREE",
-    Pro = "PRO",
-    Enterprise = "ENTERPRISE",
-    Custom = "CUSTOM",
+    Free = "🆓 FREE",
+    Pro = "⚡PRO",
+    Enterprise = "🏢 ENTERPRISE",
+    Custom = "🛠️ CUSTOM",
 }
 
 export interface AIJob{
@@ -21,3 +21,7 @@ export interface AIJob{
     status: JobStatus
     tier: ModelTier
 }
+
+export type JobFilter = "All" | JobStatus
+
+export const statusCategory = ["all", Object.values(JobStatus)]
