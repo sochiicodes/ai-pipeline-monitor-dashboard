@@ -18,6 +18,7 @@ export interface AIJob{
     jobName: string
     model: string
     tokensUsed: number
+    tokensTotal: number
     status: JobStatus
     tier: ModelTier
 }
