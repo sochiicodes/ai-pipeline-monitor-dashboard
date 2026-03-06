@@ -1,5 +1,6 @@
 "use client"
 
+import { statusConfig } from "@/config";
 import { AIJob } from "@/types";
 import { useEffect, useState } from "react";
 
@@ -15,8 +16,14 @@ export default function AIJobCard({jobs}: {jobs: AIJob}) {
       <header className="w-full space-y-1">
         <section className="flex justify-between w-full">
         <h1 className="text-sm">{jobs.jobName}</h1>
-        <button  className=" text-white text-xs bg-status-running px-3 py-1 rounded-4xl cursor-pointer flex items-center justify-center max-h-[25px]">
-          <h1><section> <span> • </span> {jobs.status}</section></h1>
+        <button  className={`${statusConfig[jobs.status].bgColor} text-white text-xs px-3 py-1 rounded-4xl cursor-pointer flex items-center justify-center max-h-[25px]`}>
+          <section className="flex justify-center items-center gap-2"> 
+          {statusConfig[jobs.status].label==="Running"? (<span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75 animate-ping"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>): <span> • </span>}
+            {statusConfig[jobs.status].label}
+          </section>
         </button>
         </section>
         <h5 className="text-text-secondary text-xs"> {jobs.model}</h5> 

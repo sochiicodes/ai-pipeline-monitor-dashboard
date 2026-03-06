@@ -45,12 +45,11 @@
      STATUS COLORS
      ========================= */
 
-  --color-status-queued: #64748b;
-  --color-status-running: #3b82f6;
-  --color-status-success: #10b981;
-  --color-status-error: #ef4444;
-  --color-status-cancelled: #71717a;
-
+     --color-status-queued: rgba(128, 128, 128, 1);        /* gray */
+     --color-status-running: rgba(59, 130, 246, 0.6);        /* #3b82f6 */
+     --color-status-completed: rgba(16, 185, 129, 0.6);     /* #10b981 */
+     --color-status-failed: rgba(239, 68, 68, 0.6);         /* #ef4444 */
+     --color-status-cancelled: rgba(113, 113, 122, 0.6);    /* #71717a */
   /* =========================
      TOKEN BAR COLORS
      ========================= */

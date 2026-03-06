@@ -3,7 +3,7 @@ export enum JobStatus {
     Running = "RUNNING",
     Completed = "COMPLETED",
     Failed = "FAILED",
-    Canclelled = "CANCELLED"
+    Cancelled = "CANCELLED"
 }
 
 export enum ModelTier {
