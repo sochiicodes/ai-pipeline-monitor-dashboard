@@ -4,22 +4,39 @@ import { useMemo, useState } from "react";
 import AIJobCard from "@/components/AIJobCard";
 import AIJobFilter from "@/components/AIJobFilter";
 import { jobs } from "@/config";
-import { AIJob, JobFilter, JobStatus } from "@/types";
+import { AIJob, JobFilter, statusCategory } from "@/types";
 
 
 
 
 export default function Home() {
-  const [selectedStatus, setSelectedStatus] = useState<JobFilter | "all">("all")
+  const [selectedStatus, setSelectedStatus] = useState<JobFilter>("All")
 
-  const filteredStatus = useMemo(() =>{
-    jobs.filter(()=>{
-      const matchesStatus = status === "all" || Object.values(JobStatus)
+  const {filteredJobs,statusCounts} = useMemo(() =>{
+    const counts: Record<string, number> = {All: jobs.length}
 
-      return matchesStatus
+    let filtered: AIJob[] = []
+
+    jobs.forEach ((job) =>{
+      counts[job.status] = (counts[job.status] || 0) + 1
+
+      if(selectedStatus === "All" || job.status === selectedStatus){
+        filtered.push(job)
+      }
     })
-    
-  },[selectedStatus])
+
+   return {filteredJobs: filtered, statusCounts: counts} 
+  },[selectedStatus, jobs])
+
+
+
+  const handleClick = (status: JobFilter) => {
+    if (status === "All") {
+      setSelectedStatus("All")
+    } else {
+      setSelectedStatus(status)
+    }
+  }
 
   return (
     <div className="flex items-center justify-center font-mono text-text-primary">
@@ -28,14 +45,25 @@ export default function Home() {
           <h5 className="text-xs font-bold text-accent">SAAS PLATFORM</h5>
           <h5 className="text-3xl font-bold text-text-primary">AI Pipeline Monitor</h5>
           <div className="text-text-faint text-xs">
-            <span>10  Jobs running</span> •  
-            <span> 7 Matching filter</span>
+            <span>{jobs.length} Jobs running</span> •  
+            <span> {filteredJobs.length} Matching filter</span>
           </div>
         </header>
-        <AIJobFilter/>
+        <div className="flex gap-2">
+          {
+            statusCategory.map((cat, index)=>(
+              <AIJobFilter 
+                title={cat} 
+                catTotal={statusCounts[cat]} 
+                key={index}
+                handleClick={() =>handleClick(cat as JobFilter)}
+              /> 
+            ))
+          }
+        </div>
         <section className="flex flex-wrap gap-4">
           {
-            jobs.map((job, index) =>(
+            filteredJobs.map((job) =>(
               <AIJobCard jobs={job} key={job.id}/>
             ))
           }

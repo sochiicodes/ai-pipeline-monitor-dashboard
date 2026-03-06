@@ -1,3 +1,5 @@
+
+
 import { AIJob } from "@/types";
 
 export default function AIJobCard({jobs}: {jobs: AIJob}) {

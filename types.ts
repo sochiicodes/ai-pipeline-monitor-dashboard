@@ -24,4 +24,4 @@ export interface AIJob{
 
 export type JobFilter = "All" | JobStatus
 
-export const statusCategory = ["all", Object.values(JobStatus)]
+export const statusCategory = ["All",...Array.from(Object.values(JobStatus))]
